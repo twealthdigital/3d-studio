@@ -40,7 +40,7 @@ Set a spending limit in the Modal dashboard. Anyone with your access key can use
     git add .
     git commit -m "Initial 3D studio"
     git branch -M main
-    git remote add origin https://github.com/twealthdigital/YOUR_REPO.git
+    git remote add origin https://github.com/twealthdigital/3d-studio.git
     git push -u origin main
 
 ## Train our own model
@@ -59,4 +59,3 @@ This small network is a starting point and will not match TripoSR without much m
 * Camera position estimation. Our model assumes photos are taken in order, evenly spaced around the object
 * Material estimation
 * GPU speed tuning
-# 3d-studio

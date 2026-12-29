@@ -1,0 +1,10 @@
+torch>=2.3
+transformers==4.35.0
+einops==0.7.0
+omegaconf==2.3.0
+huggingface-hub<1.0
+rembg[cpu]
+scikit-image
+rtree
+imageio
+git+https://github.com/tatsy/torchmcubes.git

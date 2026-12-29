@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3D Studio</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/studio.css">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js","three/addons/":"./assets/vendor/addons/"}}</script>
+</head>
+<body>
+  <header><h1>3D Studio</h1><span id="engine">Connecting</span></header>
+  <main>
+    <aside>
+      <section>
+        <h2>Images</h2>
+        <div class="row" id="modes">
+          <button data-mode="single" aria-pressed="true">Single image</button>
+          <button data-mode="multi" aria-pressed="false">Multiple images</button>
+        </div>
+        <label class="drop" id="drop" style="margin-top:8px">
+          Drop images here or tap to choose<br><small>JPG, PNG or WEBP, up to 10 MB each</small>
+          <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+        </label>
+        <div class="thumbs" id="thumbs"></div>
+      </section>
+      <section>
+        <h2>Style</h2>
+        <div class="row" id="styles">
+          <button data-style="clay" aria-pressed="false">White clay</button>
+          <button data-style="wire" aria-pressed="false">Wireframe</button>
+          <button data-style="color" aria-pressed="true">Full colour</button>
+        </div>
+      </section>
+      <button id="generate" disabled>Generate</button>
+      <p id="status" role="status"></p>
+      <section id="downloads" hidden>
+        <h2>Download</h2>
+        <div class="row">
+          <button data-format="glb">GLB</button><button data-format="gltf">GLTF</button>
+          <button data-format="obj">OBJ</button><button data-format="stl">STL</button>
+        </div>
+      </section>
+    </aside>
+    <section class="stage">
+      <div id="viewport"><p id="empty">Your generated model will appear here.</p></div>
+      <div class="toolbar">
+        <div class="row" id="views">
+          <button data-view="front">Front</button><button data-view="back">Back</button>
+          <button data-view="left">Left</button><button data-view="right">Right</button>
+          <button data-view="top">Top</button><button data-view="bottom">Bottom</button>
+          <button data-view="reset">Reset</button>
+        </div>
+        <label>Light <input type="range" id="light" min="0" max="3" step="0.1" value="1.4"></label>
+        <label>Angle <input type="range" id="angle" min="0" max="360" value="40"></label>
+        <label><input type="checkbox" id="shadows" checked> Shadow</label>
+        <label><button type="button" id="open">Open a GLB file</button><input type="file" id="local" accept=".glb" hidden></label>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
